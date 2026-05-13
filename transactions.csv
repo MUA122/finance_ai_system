@@ -1,0 +1,22 @@
+date,type,amount,category,description,balance,z_score,is_anomaly
+2026-04-01,Income,18000.0,Salary,Monthly salary,18000.0,0.0,False
+2026-04-02,Expense,1200.0,Rent,Room rent,16800.0,-0.09180501575290897,False
+2026-04-03,Expense,350.0,Food,Groceries,16450.0,-0.29219511811386584,False
+2026-04-05,Expense,180.0,Transportation,Uber ride,16270.0,-0.3322731385860572,False
+2026-04-08,Expense,600.0,Entertainment,Cinema and dinner,15670.0,-0.2332568527135844,False
+2026-04-10,Expense,900.0,Food,Restaurant,14770.0,-0.1625309342332467,False
+2026-04-13,Income,3000.0,Freelance,Website update task,17770.0,0.0,False
+2026-04-15,Expense,450.0,Bills,Internet bill,17320.0,-0.2686198119537533,False
+2026-04-18,Expense,250.0,Transportation,Fuel,17070.0,-0.3157704242739784,False
+2026-04-20,Expense,700.0,Shopping,Clothes,16370.0,-0.20968154655347185,False
+2026-04-24,Expense,320.0,Food,Lunch,16050.0,-0.2992677099618996,False
+2026-04-27,Expense,500.0,Health,Medicine,15550.0,-0.256832158873697,False
+2026-05-01,Income,18000.0,Salary,Monthly salary,33550.0,0.0,False
+2026-05-02,Expense,1300.0,Rent,Room rent,32250.0,-0.06822970959279641,False
+2026-05-03,Expense,280.0,Food,Breakfast and lunch,31970.0,-0.3086978324259446,False
+2026-05-04,Expense,190.0,Transportation,Taxi,31780.0,-0.32991560797004593,False
+2026-05-05,Expense,750.0,Shopping,Shoes,31030.0,-0.19789389347341554,False
+2026-05-06,Expense,400.0,Bills,Mobile package,30630.0,-0.28040746503380953,False
+2026-05-07,Expense,650.0,Food,Groceries,29980.0,-0.22146919963352812,False
+2026-05-08,Income,2500.0,Freelance,Small task payment,32480.0,0.0,False
+2026-05-09,Expense,18000.0,Rent,New AC for master room ,14480.0,3.8688464191460037,True
