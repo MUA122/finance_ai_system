@@ -10,10 +10,7 @@ from sklearn.preprocessing import LabelEncoder
 import plotly.express as px
 import plotly.graph_objects as go
 
-# =====================================================
-# AI-Powered Personal Finance Management Platform
-# Mahmoud Usama - Data Science & Algorithms Project
-# =====================================================
+
 
 st.set_page_config(
     page_title="AI Finance Manager",
@@ -21,24 +18,17 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------------- CONFIG ----------------
 DATA_FILE = "transactions.csv"
 
-# Demo login credentials
 DEMO_USERNAME = "mahmoud"
 DEMO_PASSWORD = "12345"
 
-# Email notification settings
-# IMPORTANT:
-# 1) Use Gmail App Password, not your normal Gmail password.
-# 2) Enable 2-Step Verification in Gmail first.
-# 3) Replace the values below with your real sender and receiver email.
+
 EMAIL_NOTIFICATIONS_ENABLED = True
 SENDER_EMAIL = "mahmoudusama44@gmail.com"
 SENDER_APP_PASSWORD = "sxiltjpnnprjrooh"
-RECEIVER_EMAIL = "mariam.sut115@gmail.com"
+RECEIVER_EMAIL = "mahmoudusama44@gmail.com"
 
-# Z-score threshold. Any expense with z-score >= this value is unusual.
 ANOMALY_ZSCORE_THRESHOLD = 2.0
 
 DEFAULT_CATEGORIES = [
@@ -59,7 +49,6 @@ BUDGET_LIMITS = {
 }
 
 
-# ---------------- STYLE ----------------
 st.markdown("""
 <style>
     .main-title {
@@ -101,7 +90,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ---------------- DATA FUNCTIONS ----------------
 def load_data():
     if os.path.exists(DATA_FILE):
         data = pd.read_csv(DATA_FILE)
@@ -159,7 +147,6 @@ def auto_categorize(description):
     return "Other"
 
 
-# ---------------- ML / ANALYTICS FUNCTIONS ----------------
 def detect_anomalies_zscore(data):
     expenses = data[data["type"].str.lower() == "expense"].copy()
 
@@ -293,7 +280,6 @@ This alert was generated using Z-Score anomaly detection.
         return False, f"Email notification failed: {e}"
 
 
-# ---------------- LOGIN ----------------
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
@@ -316,7 +302,6 @@ if not st.session_state.logged_in:
     st.stop()
 
 
-# ---------------- MAIN APP ----------------
 st.sidebar.title("AI Finance Manager")
 page = st.sidebar.radio(
     "Navigation",
@@ -376,7 +361,6 @@ if page == "Dashboard":
         st.dataframe(data.sort_values("date", ascending=False), use_container_width=True)
 
 
-# ---------------- ADD TRANSACTION ----------------
 elif page == "Add Transaction":
     st.markdown("<h1 class='main-title'>Add New Transaction</h1>", unsafe_allow_html=True)
     st.markdown("<p class='sub-title'>Add income or expense records manually.</p>", unsafe_allow_html=True)
@@ -434,7 +418,6 @@ elif page == "Add Transaction":
         st.info("The transaction has been saved into transactions.csv.")
 
 
-# ---------------- UPLOAD CSV ----------------
 elif page == "Upload CSV":
     st.markdown("<h1 class='main-title'>Upload CSV Transactions</h1>", unsafe_allow_html=True)
     st.markdown("<p class='sub-title'>Upload transactions exported from a bank, InstaPay, or another finance app.</p>", unsafe_allow_html=True)
@@ -525,7 +508,6 @@ elif page == "AI Insights":
             st.write(f"• {item}")
 
 
-# ---------------- EXPORT DATA ----------------
 elif page == "Export Data":
     st.markdown("<h1 class='main-title'>Export Data</h1>", unsafe_allow_html=True)
     st.markdown("<p class='sub-title'>Download your transactions as a CSV file.</p>", unsafe_allow_html=True)
@@ -543,7 +525,6 @@ elif page == "Export Data":
     st.dataframe(data, use_container_width=True)
 
 
-# ---------------- SETTINGS ----------------
 elif page == "Settings":
     st.markdown("<h1 class='main-title'>Settings & Testing</h1>", unsafe_allow_html=True)
     st.markdown("<p class='sub-title'>Useful information for testing the project.</p>", unsafe_allow_html=True)
@@ -557,7 +538,7 @@ elif page == "Settings":
 EMAIL_NOTIFICATIONS_ENABLED = True
 SENDER_EMAIL = "mahmoudusama44@gmail.com"
 SENDER_APP_PASSWORD = "sxiltjpnnprjrooh"
-RECEIVER_EMAIL = "mariam.sut115@gmail.com"
+RECEIVER_EMAIL = "mahmoudusama44@gmail.com"
 """)
 
     st.warning("Use Gmail App Password, not your normal Gmail password.")
